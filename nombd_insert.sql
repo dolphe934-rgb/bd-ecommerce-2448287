@@ -10,7 +10,7 @@ VALUES
 ('Sarah', 'Sherbrooke', 'sarah@gmail.com'),
 ('Nicolas', 'Trois-Rivières', 'nicolas@gmail.com');
 
--- Electromenager n'a aucun produit : utile pour le LEFT JOIN (requête 2)
+
 INSERT INTO CATEGORY (nom_categorie)
 VALUES
 ('Informatique'),
@@ -43,7 +43,7 @@ VALUES
 (4, 4, 1, 25.99),
 (5, 5, 1, 39.99);
 
--- DHL n'a aucune livraison : utile pour le RIGHT JOIN (requête 3)
+
 INSERT INTO CARRIER (telephone, nom_entreprise)
 VALUES
 ('8195551001', 'Postes Canada'),
@@ -53,7 +53,7 @@ VALUES
 ('4385555005', 'Intelcom'),
 ('8195556006', 'DHL');
 
--- La commande 1 est payée en deux versements (requête 5)
+
 INSERT INTO PAYMENT (id_commande, montant_paye, date_paiement, methode_paiement, statut_paiement)
 VALUES
 (1, 500.00, '2026-12-06 10:15:00', 'Carte bancaire', 'Partiel'),
