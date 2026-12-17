@@ -8,7 +8,7 @@ skinparam classIconStyle false
 hide empty methods
 hide empty fields
 
-' * = NOT NULL
+
 
 TABLE(CUSTOMER, "CUSTOMER") {
     *PK(id_client) : INT
