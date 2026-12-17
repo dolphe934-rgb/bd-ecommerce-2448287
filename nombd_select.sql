@@ -8,13 +8,13 @@ FROM PRODUCT p
 INNER JOIN CATEGORY cat ON cat.id_categorie = p.id_categorie;
 
 -- 2. LEFT JOIN : toutes les catégories, même celles qui n'ont aucun produit
--- (Electromenager apparaît avec un produit vide)
+
 SELECT cat.nom_categorie, p.nom_produit
 FROM CATEGORY cat
 LEFT JOIN PRODUCT p ON p.id_categorie = cat.id_categorie;
 
 -- 3. RIGHT JOIN : tous les livreurs, même ceux qui n'ont aucune livraison
--- (DHL apparaît sans commande)
+
 SELECT ca.nom_entreprise, d.id_commande, d.statut_livraison
 FROM DELIVERY d
 RIGHT JOIN CARRIER ca ON ca.id_livreur = d.id_livreur;
