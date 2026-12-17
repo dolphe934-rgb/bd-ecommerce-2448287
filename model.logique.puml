@@ -1,0 +1,72 @@
+@startuml
+
+entity CUSTOMER {
+    id_client
+    nom_client
+    adresse_client
+    email
+}
+
+entity PRODUCT {
+    id_produit
+    nom_produit
+    prix
+}
+
+entity CATEGORY {
+    id_categorie
+    nom_categorie
+}
+
+entity AVIS {
+    id_avis
+    note
+    commentaire
+    date_avis
+}
+
+entity ORDERS {
+    id_commande
+    date_commande
+    statut
+    prix_total
+}
+
+entity ORDER_ITEM {
+    id_ligne_commande
+    quantite
+    prix_unitaire
+}
+
+entity CARRIER {
+    id_livreur
+    telephone
+    nom_entreprise
+}
+
+entity PAYMENT {
+    id_paiement
+    montant_paye
+    date_paiement
+    methode_paiement
+    statut_paiement
+}
+
+entity DELIVERY {
+    id_livraison
+    adresse_livraison
+    date_livraison
+    statut_livraison
+}
+
+CUSTOMER "1" -- "0..*" ORDERS : passe >
+CUSTOMER "1" -- "0..*" AVIS : écrit >
+CATEGORY "1" -- "0..*" PRODUCT : regroupe >
+PRODUCT "1" -- "0..*" AVIS : reçoit >
+PRODUCT "1" -- "0..*" ORDER_ITEM : apparaît dans >
+ORDERS "1" -- "1..*" ORDER_ITEM : contient >
+ORDERS "1" -- "0..*" PAYMENT : est payée par >
+ORDERS "1" -- "0..1" DELIVERY : est livrée par >
+CARRIER "1" -- "0..*" DELIVERY : effectue >
+
+@enduml

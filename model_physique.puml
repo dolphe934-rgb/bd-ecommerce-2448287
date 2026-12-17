@@ -1,0 +1,91 @@
+@startuml
+
+!define TABLE(name,desc) class name as "desc" << (T,#FFAAAA) >>
+!define PK(x) <u>x</u>
+!define FK(x) <i>x</i>
+
+skinparam classIconStyle false
+hide empty methods
+hide empty fields
+
+' * = NOT NULL
+
+TABLE(CUSTOMER, "CUSTOMER") {
+    *PK(id_client) : INT
+    *nom_client : VARCHAR(100)
+    *adresse_client : VARCHAR(255)
+    *email : VARCHAR(150) <<UNIQUE>>
+}
+
+TABLE(PRODUCT, "PRODUCT") {
+    *PK(id_produit) : INT
+    *FK(id_categorie) : INT
+    *nom_produit : VARCHAR(150)
+    *prix : DECIMAL(10,2)
+}
+
+TABLE(CATEGORY, "CATEGORY") {
+    *PK(id_categorie) : INT
+    *nom_categorie : VARCHAR(150) <<UNIQUE>>
+}
+
+TABLE(AVIS, "AVIS") {
+    *PK(id_avis) : INT
+    *FK(id_produit) : INT
+    *FK(id_client) : INT
+    *note : INT
+    commentaire : VARCHAR(255)
+    *date_avis : TIMESTAMP
+}
+
+TABLE(ORDERS, "ORDERS") {
+    *PK(id_commande) : INT
+    *FK(id_client) : INT
+    *date_commande : TIMESTAMP
+    *statut : VARCHAR(30)
+    *prix_total : DECIMAL(10,2)
+}
+
+TABLE(ORDER_ITEM, "ORDER_ITEM") {
+    *PK(id_ligne_commande) : INT
+    *FK(id_commande) : INT
+    *FK(id_produit) : INT
+    *quantite : INT
+    *prix_unitaire : DECIMAL(10,2)
+}
+
+TABLE(CARRIER, "CARRIER") {
+    *PK(id_livreur) : INT
+    *telephone : VARCHAR(20)
+    *nom_entreprise : VARCHAR(100)
+}
+
+TABLE(PAYMENT, "PAYMENT") {
+    *PK(id_paiement) : INT
+    *FK(id_commande) : INT
+    *montant_paye : DECIMAL(10,2)
+    *date_paiement : TIMESTAMP
+    *methode_paiement : VARCHAR(50)
+    *statut_paiement : VARCHAR(30)
+}
+
+TABLE(DELIVERY, "DELIVERY") {
+    *PK(id_livraison) : INT
+    *FK(id_commande) : INT <<UNIQUE>>
+    *FK(id_livreur) : INT
+    *adresse_livraison : VARCHAR(255)
+    *date_livraison : TIMESTAMP
+    *statut_livraison : VARCHAR(30)
+}
+
+CUSTOMER "1" -- "0..*" ORDERS : id_client >
+CUSTOMER "1" -- "0..*" AVIS : id_client >
+CATEGORY "1" -- "0..*" PRODUCT : id_categorie >
+PRODUCT "1" -- "0..*" AVIS : id_produit >
+PRODUCT "1" -- "0..*" ORDER_ITEM : id_produit >
+ORDERS "1" -- "1..*" ORDER_ITEM : id_commande >
+ORDERS "1" -- "0..*" PAYMENT : id_commande >
+ORDERS "1" -- "0..1" DELIVERY : id_commande >
+CARRIER "1" -- "0..*" DELIVERY : id_livreur >
+
+@enduml
