@@ -14,7 +14,7 @@ TABLE(CUSTOMER, "CUSTOMER") {
     *PK(id_client) : INT
     *nom_client : VARCHAR(100)
     *adresse_client : VARCHAR(255)
-    *email : VARCHAR(150) <<UNIQUE>>
+    *email : VARCHAR(150)
 }
 
 TABLE(PRODUCT, "PRODUCT") {
