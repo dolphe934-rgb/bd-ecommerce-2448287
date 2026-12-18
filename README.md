@@ -280,7 +280,7 @@ CARRIER "1" -- "0..*" DELIVERY : id_livreur >
 
 **DELIVERY (`delivery`)** : la livraison d'une commande.
 - `id_livraison` : identifiant unique (clé primaire).
-- `id_commande` : commande livrée (clé étrangère vers ORDERS, unique : une commande a au plus une livraison).
+- `id_commande` : commande livrée (clé étrangère vers ORDERS).
 - `id_livreur` : livreur responsable (clé étrangère vers CARRIER).
 - `adresse_livraison` : adresse où livrer.
 - `date_livraison` : date prévue ou réelle de livraison.
@@ -297,14 +297,14 @@ CARRIER "1" -- "0..*" DELIVERY : id_livreur >
 | PRODUCT apparaît dans ORDER_ITEM | 1 → 0..* | Un produit peut apparaître dans plusieurs lignes de commande. |
 | ORDERS contient ORDER_ITEM | 1 → 1..* | Une commande contient au moins une ligne. ORDER_ITEM fait le lien entre ORDERS et PRODUCT (plusieurs à plusieurs). |
 | ORDERS est payée par PAYMENT | 1 → 0..* | Une commande peut être payée en plusieurs versements (par exemple la commande 1). |
-| ORDERS est livrée par DELIVERY | 1 → 0..1 | Une commande a au plus une livraison (contrainte UNIQUE sur `delivery.id_commande`). |
+| ORDERS est livrée par DELIVERY | 1 → 0..1 | Une commande a au plus une livraison. |
 | CARRIER effectue DELIVERY | 1 → 0..* | Un livreur peut faire plusieurs livraisons ; une livraison est faite par un seul livreur. |
 
 ## 5. Fichiers du projet
 
 | Fichier | Contenu |
 |---|---|
-| `nombd_create.sql` | Création du schéma `ecommerce`, des 9 tables, des contraintes (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK) |
+| `nombd_create.sql` | Création du schéma `ecommerce`, des 9 tables, des contraintes (PRIMARY KEY, FOREIGN KEY, NOT NULL, CHECK) |
 | `nombd_insert.sql` | Données de test (5 lignes ou plus par table) |
 | `nombd_select.sql` | 13 requêtes de démonstration : 8 simples et 5 complexes |
 | `nombd_logique.png` / `nombd_physique.png` | Diagrammes exportés depuis PlantUML |
